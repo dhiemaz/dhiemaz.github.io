@@ -1181,6 +1181,23 @@ h1 {
     top: -130px
 }
 
+.project-highlights {
+    margin: 12px 0 18px;
+    padding: 0 0 0 19px;
+    color: #505a51;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+.project-highlights li {
+    padding-left: 4px;
+    margin: 5px 0;
+}
+
+.project-highlights li::marker {
+    color: var(--accent, #8aa36f);
+}
+
 @media(max-width:700px) {
     .hero-portrait {
         height: 440px;
