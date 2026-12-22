@@ -620,8 +620,76 @@ h1 {
 .education-section,
 .certificates-section,
 .recognition-section,
-.community-section {
+.community-section,
+.scholar-section {
     border-top: 1px solid var(--line)
+}
+
+.scholar-card {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 23px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: linear-gradient(135deg, #fff, #f4f7ef);
+    box-shadow: 0 10px 26px #26351b0a
+}
+
+.scholar-mark {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border-radius: 6px;
+    color: #527b25;
+    background: #eaf1df
+}
+
+.scholar-mark svg {
+    width: 34px;
+    height: 34px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.scholar-label {
+    color: #5b8429;
+    font: 500 9px 'DM Mono', monospace;
+    letter-spacing: 1px
+}
+
+.scholar-copy h3 {
+    margin: 5px 0 3px;
+    font-size: 15px
+}
+
+.scholar-copy p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px
+}
+
+.scholar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 4px;
+    color: #fff;
+    background: var(--dark);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background .2s ease, transform .2s ease
+}
+
+.scholar-link:hover {
+    background: #365b12;
+    transform: translateY(-2px)
 }
 
 .community-intro {
@@ -632,6 +700,9 @@ h1 {
 }
 
 .community-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
     min-width: 0
 }
 
@@ -743,6 +814,27 @@ h1 {
 }
 
 @media(max-width:700px) {
+    .scholar-card {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 13px;
+        padding: 18px
+    }
+
+    .scholar-mark {
+        width: 42px;
+        height: 42px
+    }
+
+    .scholar-mark svg {
+        width: 29px;
+        height: 29px
+    }
+
+    .scholar-link {
+        grid-column: 2;
+        justify-self: start
+    }
+
     .community-video-caption {
         align-items: flex-start;
         flex-direction: column;
@@ -750,6 +842,12 @@ h1 {
     }
 
     .certificate-grid {
+        grid-template-columns: 1fr
+    }
+}
+
+@media(max-width:850px) {
+    .community-content {
         grid-template-columns: 1fr
     }
 }
