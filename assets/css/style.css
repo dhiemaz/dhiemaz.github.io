@@ -544,7 +544,18 @@ h1 {
 }
 
 .toolkit-tags span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     font-size: 9px
+}
+
+.toolkit-tags img {
+    display: block;
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    object-fit: contain
 }
 
 .work-section,
