@@ -668,6 +668,25 @@ h1 {
     border-bottom: 1px solid var(--line)
 }
 
+.education-item {
+    position: relative;
+    min-height: 58px;
+    padding-left: 66px
+}
+
+.education-logo {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff
+}
+
 .publication h3,
 .education-item h3 {
     font-size: 16px;
