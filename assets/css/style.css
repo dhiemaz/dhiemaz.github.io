@@ -2303,6 +2303,20 @@ button:focus-visible {
     background: var(--dark)
 }
 
+.resume-panel h2 {
+    color: #fff
+}
+
+.resume-download-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
 .contact-section {
     padding-top: 70px;
     padding-bottom: 75px
@@ -2320,6 +2334,33 @@ button:focus-visible {
 
 .contact-panel .gradient-text {
     color: #e5b58e
+}
+
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color .2s ease
+}
+
+.contact-links a:hover {
+    color: #e5b58e
+}
+
+.contact-links svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+    fill: currentColor
+}
+
+.contact-links a[href^="mailto:"] svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
 }
 
 .footer {
