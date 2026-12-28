@@ -37,3 +37,15 @@ if (canTiltCards) {
     });
   });
 }
+
+const portraitImages = [...document.querySelectorAll('.portrait-image')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (portraitImages.length > 1 && !reducedMotion) {
+  let activePortrait = Math.max(0, portraitImages.findIndex(image => image.classList.contains('is-active')));
+  window.setInterval(() => {
+    portraitImages[activePortrait].classList.remove('is-active');
+    activePortrait = (activePortrait + 1) % portraitImages.length;
+    portraitImages[activePortrait].classList.add('is-active');
+  }, 6500);
+}
