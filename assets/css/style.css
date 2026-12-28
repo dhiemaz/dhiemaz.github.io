@@ -1727,11 +1727,19 @@ button:focus-visible {
 
 .hero {
     min-height: 650px;
+    grid-template-areas: "copy art" "actions art" "meta art";
     grid-template-columns: 1.08fr .92fr;
+    grid-template-rows: auto auto auto;
     gap: clamp(40px, 7vw, 96px);
+    row-gap: 18px;
     padding-top: 88px;
     padding-bottom: 78px
 }
+
+.hero-copy { grid-area: copy }
+.hero-art { grid-area: art }
+.hero-actions { grid-area: actions; margin-top: 0 }
+.hero-meta { grid-area: meta; margin-top: 0 }
 
 .hero .eyebrow,
 .section-heading .eyebrow {
@@ -2314,9 +2322,29 @@ button:focus-visible {
 
 @media (max-width: 850px) {
     .hero {
+        grid-template-areas: "copy" "art" "meta" "actions";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto auto;
         min-height: auto;
-        gap: 42px;
-        padding-top: 72px
+        gap: 24px;
+        padding-top: 68px;
+        padding-bottom: 58px
+    }
+
+    .hero-copy {
+        width: 100%;
+        max-width: 720px
+    }
+
+    .hero-title {
+        font-size: clamp(66px, 10vw, 88px)
+    }
+
+    .hero-art,
+    .hero-portrait {
+        width: 100%;
+        height: clamp(360px, 62vw, 500px);
+        min-height: 0
     }
 
     .sahabat-project {
@@ -2355,8 +2383,53 @@ button:focus-visible {
     }
 
     .hero-title {
-        font-size: clamp(59px, 15vw, 84px);
-        letter-spacing: -3px
+        font-size: clamp(48px, 13.5vw, 74px);
+        letter-spacing: -2.5px;
+        line-height: .96
+    }
+
+    .hero .eyebrow {
+        flex-wrap: wrap;
+        font-size: 8px;
+        letter-spacing: .65px
+    }
+
+    .hero-role {
+        font-size: 12px
+    }
+
+    .hero-lead {
+        font-size: 14px;
+        line-height: 1.75
+    }
+
+    .hero-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 0
+    }
+
+    .hero-actions .button {
+        justify-content: space-between;
+        gap: 7px;
+        min-width: 0;
+        padding: 12px 13px;
+        font-size: 10px
+    }
+
+    .hero-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        max-width: 340px;
+        margin-top: 0;
+        font-size: 8px;
+        line-height: 1.6
+    }
+
+    .hero-meta .meta-line {
+        display: none
     }
 
     .hero-art,
@@ -2463,15 +2536,30 @@ button:focus-visible {
 
 @media(max-width:700px) {
     .hero-portrait {
-        height: 440px;
+        height: clamp(320px, 95vw, 390px);
         min-height: 0
     }
 
     .portrait-frame {
-        inset: 28px 25px 32px
+        inset: 28px 23px 30px
     }
 
     .portrait-caption {
         font-size: 7px
+    }
+}
+
+@media(max-width:380px) {
+    .hero-title {
+        font-size: 46px;
+        letter-spacing: -2.5px
+    }
+
+    .hero-actions {
+        grid-template-columns: 1fr
+    }
+
+    .hero-actions .button {
+        justify-content: center
     }
 }
