@@ -49,3 +49,34 @@ if (portraitImages.length > 1 && !reducedMotion) {
     portraitImages[activePortrait].classList.add('is-active');
   }, 6500);
 }
+
+if (!reducedMotion) {
+  document.querySelectorAll('.recognition-slideshow').forEach(slideshow => {
+    const images = [...slideshow.querySelectorAll('.recognition-image')];
+    if (images.length < 2) return;
+
+    let activeImage = Math.max(0, images.findIndex(image => image.classList.contains('is-active')));
+    let timer = null;
+    const advance = () => {
+      images[activeImage].classList.remove('is-active');
+      activeImage = (activeImage + 1) % images.length;
+      images[activeImage].classList.add('is-active');
+    };
+    const start = () => {
+      if (timer === null) timer = window.setInterval(advance, 6200);
+    };
+    const stop = () => {
+      if (timer !== null) window.clearInterval(timer);
+      timer = null;
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => entry.isIntersecting ? start() : stop(), {
+        threshold: 0.25
+      });
+      observer.observe(slideshow);
+    } else {
+      start();
+    }
+  });
+}
