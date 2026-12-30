@@ -2041,6 +2041,24 @@ button:focus-visible {
     line-height: 1.85
 }
 
+.project p a {
+    color: var(--accent-dark);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: #d6a58c;
+    text-underline-offset: 3px
+}
+
+.project p.project-link-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+    margin-top: 14px;
+    color: #788278;
+    font-size: 10px
+}
+
 .project-arrow {
     color: var(--accent-dark)
 }
